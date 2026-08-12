@@ -1,0 +1,20 @@
+{
+  "name": "hvl-web-player-capacitor",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'Static web app already exists; no bundler step required.'",
+    "add:ios": "npx cap add ios",
+    "add:android": "npx cap add android",
+    "sync": "npx cap sync ios",
+    "open:ios": "npx cap open ios",
+    "open:android": "npx cap open android",
+    "cap:doctor": "npx cap doctor"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/ios": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  }
+}

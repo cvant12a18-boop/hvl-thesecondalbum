@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0908">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HVL">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="images/cover.jpg">
+<title>HVL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0a0908;
+    --panel:#131110;
+    --panel-2:#1b1815;
+    --sidebar:#0c0b0a;
+    --bone:#e4ded0;
+    --dim:#948d7d;
+    --dim-2:#5f594e;
+    --blood:#8f2a2a;
+    --ember:#d1531f;
+    --ember-bright:#e97a3e;
+    --line: rgba(228,222,208,0.09);
+    --line-strong: rgba(228,222,208,0.16);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    background:var(--void); color:var(--bone);
+    font-family:'Be Vietnam Pro', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    height:100%; overflow:hidden;
+  }
+  ::selection{ background:var(--blood); color:var(--bone); }
+  button{ font-family:inherit; }
+  body.landing-active{ overflow:hidden; }
+
+  /* ============== HERO SPLASH SCREEN ============== */
+  .hero-screen{
+    position:fixed; inset:0; z-index:1000;
+    background:#070605; color:var(--bone);
+    display:flex; flex-direction:column;
+    overflow:hidden;
+  }
+  .hero-bg-img{
+    position:absolute; inset:0;
+    background-image:url('images/mosaic.jpg');
+    background-size:cover; background-position:center 18%;
+    filter:saturate(1) brightness(0.95);
+    transform:scale(1.04);
+  }
+  .hero-bg-veil{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(7,6,5,0.4) 0%, rgba(7,6,5,0.1) 22%, rgba(7,6,5,0.18) 60%, rgba(7,6,5,0.92) 100%),
+      radial-gradient(ellipse at 50% 40%, transparent 0%, rgba(7,6,5,0.25) 78%);
+  }
+  .hero-topbar{
+    position:relative; z-index:2;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 26px 34px;
+  }
+  .hero-nav-link{
+    display:flex; align-items:center; gap:10px;
+    background:none; border:none; color:var(--bone); cursor:pointer;
+    font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.18em;
+    text-transform:uppercase; padding:4px 0;
+  }
+  .hero-nav-link:hover{ color:var(--ember-bright); }
+  .hero-nav-link svg{ opacity:0.85; }
+  .hero-lang{
+    display:flex; align-items:center; gap:6px;
+    font-family:'Space Mono', monospace; font-size:11px; letter-spacing:0.15em; color:var(--dim-2);
+  }
+  .hero-lang button{
+    background:none;
+    border:none;
+    color:inherit;
+    font-family:inherit;
+    font-size:inherit;
+    letter-spacing:inherit;
+    text-transform:uppercase;
+    padding:0;
+    margin:0;
+    cursor:pointer;
+  }
+  .hero-lang button.active,
+  .hero-lang button:hover{
+    color:var(--bone);
+  }
+  .hero-lang b{ color:var(--bone); font-weight:400; }
+
+  .hero-center{
+    position:relative; z-index:2;
+    flex:1;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+    text-align:center;
+    padding: 40px 24px 26px;
+    gap:18px;
+  }
+  .hero-divider{
+    width:min(560px, 70vw); height:1px;
+    background: linear-gradient(90deg, transparent, var(--line-strong) 20%, var(--line-strong) 80%, transparent);
+    position:relative;
+  }
+  .hero-divider::before{
+    content:''; position:absolute; left:50%; top:50%; width:7px; height:7px;
+    background:var(--ember-bright); border-radius:50%; transform:translate(-50%,-50%);
+    box-shadow:0 0 12px rgba(233,122,62,0.8);
+  }
+  .hero-tagline{
+    font-family:'Space Mono', monospace; font-size:12px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--dim);
+  }
+  .hero-tagline b{ color:var(--bone); }
+  .hero-cta{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--line-strong); background:rgba(19,17,16,0.55);
+    backdrop-filter:blur(4px);
+    color:var(--bone); padding:12px 22px; border-radius:3px; cursor:pointer;
+    font-family:'Space Mono', monospace; font-size:11.5px; letter-spacing:0.16em;
+    text-transform:uppercase;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .hero-cta:hover{ border-color:var(--ember); background:rgba(143,42,42,0.18); }
+  .hero-credits-link{
+    background:none; border:none; color:var(--dim-2); cursor:pointer;
+    font-family:'Space Mono', monospace; font-size:10.5px; letter-spacing:0.12em;
+    text-transform:uppercase; padding:2px; text-decoration:underline; text-underline-offset:3px;
+    transition: color 0.2s;
+  }
+  .hero-credits-link:hover{ color:var(--ember-bright); }
+
+  .hero-footer{
+    position:relative; z-index:2;
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    padding: 16px 34px 22px;
+    font-family:'Space Mono', monospace; font-size:9.5px; letter-spacing:0.05em; color:var(--dim-2);
+  }
+
+  @media (max-width:760px){
+    .hero-topbar{ padding:20px 18px; }
+    .hero-footer{ padding:14px 18px 18px; flex-direction:column; align-items:flex-start; gap:6px; }
+    .hero-center{ padding:32px 18px 20px; }
+  }
+
+  /* ============== CREDITS SCREEN ============== */
+  .credits-screen{
+    position:fixed; inset:0; z-index:1001;
+    background:#070605; color:var(--bone);
+    display:none;
+    overflow-y:auto;
+  }
+  .credits-watermark{
+    position:absolute; top:-2vw; left:0; right:0;
+    font-family:'Fraunces', serif; font-weight:600;
+    font-size:min(34vw, 420px); line-height:1; text-align:center;
+    color:var(--blood); opacity:0.14; letter-spacing:-0.01em;
+    pointer-events:none; user-select:none; white-space:nowrap;
+  }
+  .credits-inner{
+    position:relative; z-index:1;
+    max-width:1100px; margin:0 auto;
+    padding: 130px 34px 60px;
+    display:flex; flex-direction:column; gap:34px;
+  }
+  .credits-close{
+    position:fixed; top:24px; right:30px; z-index:2;
+    display:flex; align-items:center; gap:8px;
+    background:rgba(19,17,16,0.6); border:1px solid var(--line-strong);
+    color:var(--bone); padding:9px 16px; border-radius:3px; cursor:pointer;
+    font-family:'Space Mono', monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+  }
+  .credits-close:hover{ border-color:var(--ember); }
+  .credits-heading{ display:flex; flex-direction:column; gap:8px; }
+  .credits-eyebrow{ font-family:'Space Mono', monospace; font-size:11px; letter-spacing:0.24em; text-transform:uppercase; color:var(--dim-2); }
+  .credits-heading h1{ font-family:'Fraunces', serif; font-size:clamp(34px, 5vw, 54px); line-height:1.05; margin:0; }
+  .credits-sub{ max-width:640px; color:var(--dim); line-height:1.7; font-size:13.5px; }
+
+  .landing-credits{
+    display:grid; grid-template-columns:1fr 1fr; gap:28px;
+  }
+  .landing-section{ display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--line); padding-top:14px; }
+  .landing-section h2{
+    font-family:'Fraunces', serif; font-size:16px; margin:0; letter-spacing:0.03em; color:var(--ember-bright);
+  }
+  .landing-line{ font-size:13px; color:var(--dim); line-height:1.8; }
+  .landing-highlight{ color:var(--bone); }
+
+  .credits-enter-row{
+    display:flex; justify-content:center; padding-top:12px;
+  }
+
+  @media (max-width:980px){
+    .landing-credits{ grid-template-columns:1fr; }
+    .credits-inner{ padding: 110px 20px 50px; gap:26px; }
+    .credits-watermark{ font-size:38vw; top:-3vw; }
+  }
+
+  .film-grain{
+    position:fixed; inset:0; pointer-events:none; z-index:900;
+    opacity:0.04; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .app{
+    display:grid;
+    grid-template-columns: 250px 1fr 300px;
+    grid-template-rows: 1fr 88px;
+    height:100vh;
+    transition: grid-template-columns 0.28s ease;
+  }
+  .app.sidebar-collapsed{
+    grid-template-columns: 0px 1fr 300px;
+  }
+
+  /* ---------------- SIDEBAR ---------------- */
+  .sidebar{
+    grid-row:1; grid-column:1;
+    background:var(--sidebar);
+    border-right:1px solid var(--line);
+    padding:22px 16px;
+    overflow-y:auto; overflow-x:hidden;
+    display:flex; flex-direction:column; gap:20px;
+    transition: padding 0.28s ease, opacity 0.2s ease;
+    min-width:0;
+  }
+  .app.sidebar-collapsed .sidebar{
+    padding-left:0; padding-right:0;
+    opacity:0;
+    pointer-events:none;
+  }
+  .sidebar-toggle{
+    background:none; border:1px solid var(--line); border-radius:5px; cursor:pointer;
+    color:var(--dim); display:flex; align-items:center; justify-content:center;
+    width:26px; height:26px; flex-shrink:0; transition:color 0.2s, border-color 0.2s;
+  }
+  .sidebar-toggle:hover{ color:var(--bone); border-color:var(--line-strong); }
+  .sidebar-expand-btn{
+    position:fixed; top:22px; left:16px; z-index:200;
+    background:var(--panel); border:1px solid var(--line-strong); border-radius:5px; cursor:pointer;
+    color:var(--dim); display:none; align-items:center; justify-content:center;
+    width:30px; height:30px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .sidebar-expand-btn:hover{ color:var(--ember-bright); border-color:var(--ember); }
+  .app.sidebar-collapsed .sidebar-expand-btn{ display:flex; }
+  .brand-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .brand{
+    font-family:'Fraunces', serif; font-weight:500; font-size:22px;
+    letter-spacing:0.02em; padding:0 4px;
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .brand small{
+    font-family:'Space Mono', monospace; font-size:9px; color:var(--dim-2);
+    letter-spacing:0.15em; text-transform:uppercase; font-weight:400;
+  }
+
+  .side-search{
+    display:flex; align-items:center; gap:8px;
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:6px; padding:9px 10px;
+  }
+  .side-search input{
+    background:none; border:none; outline:none; color:var(--bone);
+    font-size:13px; width:100%; font-family:inherit;
+  }
+  .side-search input::placeholder{ color:var(--dim-2); }
+  .side-search svg{ flex-shrink:0; opacity:0.6; }
+
+  .side-label{
+    font-family:'Space Mono', monospace; font-size:10px; letter-spacing:0.15em;
+    text-transform:uppercase; color:var(--dim-2); padding:0 4px; margin-top:4px;
+  }
+
+  .album-card{
+    display:flex; gap:12px; align-items:center;
+    background:linear-gradient(135deg, rgba(143,42,42,0.18), rgba(19,17,16,0.4));
+    border:1px solid var(--line-strong);
+    border-radius:8px; padding:10px;
+  }
+  .album-card img{ width:44px; aspect-ratio:1 / 1; border-radius:4px; object-fit:cover; flex-shrink:0; }
+  .album-card .ac-title{ font-size:13.5px; color:var(--ember-bright); font-weight:500; }
+  .album-card .ac-sub{ font-size:11px; color:var(--dim); margin-top:2px; }
+
+  .side-list{
+    display:flex; flex-direction:column; gap:2px;
+    overflow-y:auto; flex:1;
+  }
+  .side-track{
+    display:flex; align-items:center; gap:10px;
+    padding:6px 6px; border-radius:5px; cursor:pointer;
+    font-size:12.5px; color:var(--dim);
+    transition: background 0.15s, color 0.15s;
+  }
+  .side-track:hover{ background:var(--panel); color:var(--bone); }
+  .side-track.active{ color:var(--ember-bright); background:var(--panel); }
+  .side-track .stn{ font-family:'Space Mono', monospace; font-size:10px; width:16px; text-align:right; color:var(--dim-2); flex-shrink:0; }
+  .side-track span.stt{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  /* ---------------- MAIN ---------------- */
+  .main{
+    grid-row:1; grid-column:2;
+    overflow-y:auto;
+    position:relative;
+  }
+  .main-header{
+    position:relative;
+    padding: 46px 40px 26px;
+    display:flex; align-items:flex-end; gap:24px;
+    overflow:hidden;
+  }
+  .main-header-bg{
+    position:absolute; inset:0;
+    background-image:url('images/cover.jpg');
+    background-size:cover; background-position:center 28%;
+    filter:blur(30px) saturate(1.1) brightness(0.42);
+    transform:scale(1.3);
+  }
+  .main-header-veil{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(10,9,8,0.15) 0%, rgba(10,9,8,0.55) 60%, var(--void) 100%);
+  }
+  .mh-art{
+    position:relative; z-index:1;
+    width:168px; aspect-ratio:1 / 1; border-radius:6px; object-fit:cover;
+    box-shadow: 0 18px 46px rgba(0,0,0,0.55);
+    flex-shrink:0;
+  }
+  .mh-text{ position:relative; z-index:1; padding-bottom:6px; }
+  .mh-eyebrow{
+    font-family:'Space Mono', monospace; font-size:11px; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--dim);
+  }
+  .mh-title{
+    font-family:'Fraunces', serif; font-weight:500; font-size:clamp(38px,5vw,64px);
+    line-height:1; margin:8px 0 12px; color:var(--bone); letter-spacing:-0.01em;
+  }
+  .mh-meta{ font-size:13px; color:var(--dim); }
+  .mh-meta b{ color:var(--bone); font-weight:500; }
+
+  .action-row{
+    display:flex; align-items:center; gap:20px;
+    padding: 20px 40px 8px;
+  }
+  .big-play{
+    width:54px; height:54px; border-radius:50%; border:none; cursor:pointer;
+    background: var(--blood);
+    display:flex; align-items:center; justify-content:center;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 6px 20px rgba(143,42,42,0.4);
+  }
+  .big-play:hover{ transform:scale(1.05); background:var(--ember); }
+  .icon-btn{
+    background:none; border:none; cursor:pointer; color:var(--dim);
+    display:flex; align-items:center; justify-content:center;
+    padding:6px; transition:color 0.2s, transform 0.2s;
+  }
+  .icon-btn:hover{ color:var(--bone); transform:scale(1.08); }
+  .icon-btn.active{ color:var(--ember-bright); }
+
+  .table-wrap{ padding: 10px 40px 40px; }
+  .table-toolbar{
+    display:flex; justify-content:flex-end; align-items:center; gap:14px;
+    padding: 10px 4px 10px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:4px;
+  }
+  .filter-input{
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:5px; padding:6px 10px; font-size:12px; color:var(--bone);
+    outline:none; width:180px; font-family:inherit;
+  }
+  .filter-input::placeholder{ color:var(--dim-2); }
+
+  .col-head{
+    display:grid; grid-template-columns: 32px 1fr 60px;
+    gap:16px; padding: 8px 10px;
+    font-family:'Space Mono', monospace; font-size:10px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--dim-2);
+  }
+  .col-head .ch-dur{ text-align:right; }
+
+  .track-row{
+    display:grid; grid-template-columns: 32px 1fr 60px;
+    align-items:center; gap:16px;
+    padding: 8px 10px; border-radius:6px;
+    cursor:pointer; position:relative;
+    transition: background 0.15s ease;
+  }
+  .track-row:hover{ background: rgba(228,222,208,0.04); }
+  .track-row.active{ background: rgba(143,42,42,0.14); }
+
+  .t-num{
+    font-family:'Space Mono', monospace; font-size:12px; color:var(--dim-2);
+    text-align:center; font-variant-numeric: tabular-nums;
+  }
+  .track-row.active .t-num{ color:var(--ember-bright); }
+  .t-num .t-icon{ display:none; }
+  .track-row:hover .t-num .idx{ display:none; }
+  .track-row:hover .t-num .t-icon{ display:inline-flex; }
+  .track-row.active .t-num .idx{ display:none; }
+  .track-row.active .t-num .t-icon{ display:inline-flex; }
+
+  .t-main{ display:flex; align-items:center; gap:12px; min-width:0; }
+  .t-thumb{
+    width:40px; aspect-ratio:1080 / 1350; border-radius:4px; object-fit:cover; flex-shrink:0;
+    filter:saturate(0.8) brightness(0.85);
+  }
+  .track-row:hover .t-thumb, .track-row.active .t-thumb{ filter:saturate(1) brightness(1); }
+  .t-text{ min-width:0; }
+  .t-title{ font-size:14px; color:var(--bone); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .track-row.active .t-title{ color:var(--ember-bright); }
+  .t-feat{ font-size:11.5px; color:var(--dim-2); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  .t-dur{
+    font-family:'Space Mono', monospace; font-size:12px; color:var(--dim-2);
+    text-align:right; font-variant-numeric: tabular-nums;
+    width:48px; min-width:48px; white-space:nowrap;
+  }
+
+  .credits-foot{
+    margin-top:30px; padding-top:16px; border-top:1px solid var(--line);
+    font-family:'Space Mono', monospace; font-size:10px; color:var(--dim-2);
+    display:flex; justify-content:space-between; letter-spacing:0.06em;
+  }
+
+  /* ---------------- RIGHT NOW-PLAYING PANEL ---------------- */
+  .nowplaying{
+    grid-row:1; grid-column:3;
+    background:var(--sidebar);
+    border-left:1px solid var(--line);
+    padding:22px 20px;
+    overflow-y:auto;
+    display:flex; flex-direction:column; gap:22px;
+  }
+  .np-label{
+    font-family:'Space Mono', monospace; font-size:10px; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--dim-2);
+    display:flex; align-items:center; gap:8px;
+  }
+  .np-label .dot{
+    width:6px; height:6px; border-radius:50%; background:var(--dim-2);
+  }
+  .np-label.playing .dot{ background:var(--ember-bright); animation:blink 1.4s infinite; }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  .np-art-wrap{
+    position:relative;
+    width:100%;
+    max-width:100%;
+    aspect-ratio:1 / 1;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .np-art-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    position:absolute;
+    inset:0;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .np-title2{ font-family:'Fraunces', serif; font-size:22px; font-weight:500; margin-top:2px; transition: opacity .3s ease, transform .3s ease; }
+  .np-sub2, .np-meta{ transition: opacity .3s ease, transform .3s ease; }
+  .nowplaying{
+    overflow-y:auto;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+  }
+  .queue-list{
+    display:flex; flex-direction:column; gap:2px;
+    overflow-y:auto;
+    max-height: calc(100vh - 520px);
+    padding-right: 6px;
+  }
+  .queue-list::-webkit-scrollbar{ width:8px; }
+  .queue-list::-webkit-scrollbar-track{ background:transparent; }
+  .queue-list::-webkit-scrollbar-thumb{ background: rgba(228,222,208,0.18); border-radius:4px; }
+  .np-sub2{ font-size:12.5px; color:var(--dim); margin-top:4px; }
+  .np-meta{ font-size:12px; color:var(--dim-2); margin-top:6px; letter-spacing:0.02em; }
+
+  .np-divider{ border-top:1px solid var(--line); }
+
+  .queue-label{
+    font-family:'Space Mono', monospace; font-size:10px; letter-spacing:0.15em;
+    text-transform:uppercase; color:var(--dim-2);
+  }
+  .queue-list{ display:flex; flex-direction:column; gap:2px; }
+  .queue-row{
+    display:flex; align-items:center; gap:10px;
+    padding:6px 6px; border-radius:6px; cursor:pointer;
+    transition: background 0.15s;
+  }
+  .queue-row:hover{ background:var(--panel); transform: translateX(3px); }
+  .queue-row{ transition: background 0.2s ease, transform 0.2s ease; }
+  .queue-row img{ width:44px; aspect-ratio:1080 / 1350; border-radius:4px; object-fit:cover; flex-shrink:0; transition: transform 0.3s ease, opacity 0.3s ease; }
+  .queue-row:hover img{ transform: scale(1.02); }
+  .queue-row .qt{ font-size:12.5px; color:var(--bone); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .queue-row .qn{ font-family:'Space Mono', monospace; font-size:10px; color:var(--dim-2); width:14px; text-align:right; flex-shrink:0; }
+
+  /* ---------------- BOTTOM PLAYER BAR ---------------- */
+  .player-bar{
+    grid-row:2; grid-column: 1 / 4;
+    background: #0c0b0a;
+    border-top:1px solid var(--line-strong);
+    display:grid; grid-template-columns: 280px 1fr 260px;
+    align-items:center;
+    padding: 0 18px;
+  }
+  .pb-now{ display:flex; align-items:center; gap:12px; min-width:0; }
+  .pb-now img{ width:52px; aspect-ratio:1080 / 1350; border-radius:4px; object-fit:cover; box-shadow:0 0 0 1px var(--line-strong); flex-shrink:0; transition:opacity .28s ease, transform .28s ease, filter .28s ease; }
+  .pb-now img.swapping{ opacity:0; transform:scale(0.94); filter:blur(3px); }
+  .pb-text{ min-width:0; }
+  .pb-title{ font-size:13px; color:var(--bone); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pb-artist{ font-size:11px; color:var(--dim-2); margin-top:2px; }
+
+  .pb-center{ display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .pb-btns{ display:flex; align-items:center; gap:20px; }
+  .pb-btn{ background:none; border:none; color:var(--dim); cursor:pointer; display:flex; align-items:center; padding:4px; transition:color 0.2s, transform 0.2s; }
+  .pb-btn:hover{ color:var(--bone); transform:scale(1.08); }
+  .pb-btn.active{ color:var(--ember-bright); }
+  .pb-play{
+    width:32px; height:32px; border-radius:50%; background:var(--bone);
+    display:flex; align-items:center; justify-content:center; color:var(--void);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .pb-play.playing{ animation: pulse-play 1.2s ease-in-out infinite; }
+  .pb-play:hover{ background:#fff; color:#000; transform:scale(1.06); }
+  @keyframes pulse-play{ 0%,100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(228,222,208,0.35);} 50%{ transform:scale(1.07); box-shadow:0 0 0 12px rgba(228,222,208,0.08);} }
+
+  .pb-scrub-row{ display:flex; align-items:center; gap:9px; width:100%; max-width:520px; }
+  .pb-time{ font-family:'Space Mono', monospace; font-size:10px; color:var(--dim-2); width:44px; min-width:44px; flex-shrink:0; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+  .pb-time.end{ text-align:right; }
+  .pb-scrub{ position:relative; flex:1; height:12px; display:flex; align-items:center; cursor:pointer; }
+  .pb-scrub .rail{ position:absolute; left:0; right:0; height:3px; background:var(--line-strong); border-radius:3px; }
+  .pb-scrub .fill{ position:absolute; left:0; height:3px; background:linear-gradient(90deg,var(--blood),var(--ember-bright)); border-radius:3px; width:0%; }
+  .pb-scrub .xfade-zone{ position:absolute; right:0; height:3px; background:rgba(233,122,62,0.28); border-radius:3px; width:0%; pointer-events:none; }
+  .pb-scrub .knob{ position:absolute; width:10px; height:10px; border-radius:50%; background:var(--ember-bright); left:0%; transform:translateX(-50%); opacity:0; transition:opacity .2s; box-shadow:0 0 8px rgba(233,122,62,.7); }
+  .pb-scrub:hover .knob{ opacity:1; }
+
+  .pb-right{ display:flex; align-items:center; justify-content:flex-end; gap:12px; }
+  .xfade-pill{
+    display:flex; align-items:center; gap:6px;
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:20px; padding:5px 10px; cursor:pointer;
+    font-family:'Space Mono', monospace; font-size:10px; color:var(--dim);
+    letter-spacing:0.04em; transition: border-color .2s, color .2s;
+    white-space:nowrap;
+  }
+  .xfade-pill:hover{ border-color:var(--line-strong); }
+  .xfade-pill.on{ color:var(--ember-bright); border-color:rgba(209,83,31,0.5); }
+  .xfade-pill svg{ flex-shrink:0; }
+  .xfade-pill{ display:inline-flex; }
+  .pb-vol{ display:flex; align-items:center; gap:8px; }
+  .pb-vol-track{ position:relative; width:70px; height:10px; display:flex; align-items:center; cursor:pointer; }
+  .pb-vol-track .rail{ position:absolute; left:0; right:0; height:3px; background:var(--line-strong); border-radius:3px; }
+  .pb-vol-track .fill{ position:absolute; left:0; height:3px; background:var(--dim); border-radius:3px; width:80%; }
+
+  .status-strip{
+    position:fixed; bottom:96px; left:50%; transform:translateX(-50%);
+    background:rgba(20,18,16,0.92); border:1px solid var(--line-strong);
+    padding:7px 16px; border-radius:6px; font-family:'Space Mono', monospace;
+    font-size:10.5px; color:var(--ember-bright); display:none; z-index:800;
+    letter-spacing:0.03em;
+  }
+
+  ::-webkit-scrollbar{ width:9px; height:9px; }
+  ::-webkit-scrollbar-track{ background:transparent; }
+  ::-webkit-scrollbar-thumb{ background:var(--line-strong); border-radius:5px; }
+
+  @media (max-width:980px){
+    .app{ grid-template-columns: 1fr; grid-template-rows: 1fr 108px; }
+    .sidebar, .nowplaying{ display:none; }
+    .main{ overflow-y:auto; -webkit-overflow-scrolling:touch; }
+    .main-header{ padding: 28px 18px 18px; }
+    .mh-art{ width:140px; }
+    .action-row{ padding: 16px 18px 10px; gap:12px; }
+    .table-wrap{ padding: 10px 18px 28px; }
+    .filter-input{ width:100%; }
+    .player-bar{ grid-template-columns: 1fr; padding: 10px 14px; row-gap: 10px; }
+    .pb-now{ display:flex; gap:10px; }
+    .pb-now img{ width:44px; }
+    .pb-center{ width:100%; }
+    .pb-btns{ flex-wrap:wrap; justify-content:center; gap:14px; }
+    .pb-scrub-row{ flex-wrap:wrap; gap:8px; justify-content:center; }
+    .pb-time{ width:40px; min-width:40px; }
+    .pb-scrub{ width:100%; min-width:0; }
+    .pb-scrub .rail, .pb-scrub .fill, .pb-scrub .xfade-zone{ border-radius:4px; }
+    .pb-play{ width:36px; height:36px; }
+    .pb-btn{ padding:8px; }
+    .pb-right{ display:none; }
+  }
+
+  @media (max-width:640px){
+    .main-header{ padding: 20px 14px 14px; }
+    .mh-art{ width:120px; }
+    .mh-title{ font-size: clamp(24px, 8vw, 30px); }
+    .action-row{ padding: 14px 14px 8px; }
+    .table-wrap{ padding: 10px 14px 20px; }
+    .pb-btns{ gap:12px; }
+    .pb-play{ width:34px; height:34px; }
+    .pb-time{ font-size:9px; }
+  }
+
+  /* Mobile improvements for easier tapping (Spotify-like) */
+  @media (max-width:640px){
+    .track-row{
+      display:flex; align-items:center; gap:12px;
+      padding:12px 10px; border-radius:8px;
+    }
+    .t-thumb{ width:56px; height:56px; border-radius:8px; }
+    .t-title{ font-size:16px; }
+    .t-feat{ display:none; }
+    .t-num{ width:48px; text-align:center; font-size:12px; }
+    .t-num .idx{ display:none; }
+    .t-num .t-icon{ display:inline-flex; width:20px; height:20px; align-items:center; justify-content:center; }
+
+    /* ensure touch targets are generous */
+    .track-row, .big-play, .pb-btn, .pb-play{ touch-action:manipulation; }
+
+    /* make room for a fixed, Spotify-like bottom player */
+    .table-wrap{ padding-bottom:140px; }
+    .player-bar{
+      position:fixed; left:0; right:0; bottom:0; height:74px; z-index:1200;
+      display:flex; align-items:center; justify-content:space-between; padding:10px 14px;
+      box-shadow:0 -8px 30px rgba(0,0,0,0.6);
+    }
+    .player-bar .pb-now{ gap:12px; }
+    .pb-now img{ width:56px; height:56px; }
+    .pb-center{ display:flex; align-items:center; gap:12px; }
+    .pb-play{ width:52px; height:52px; border-radius:50%; }
+    .pb-scrub-row{ display:none; }
+    .pb-right{ display:none; }
+
+    /* improve scrollbar spacing on queue */
+    .queue-list{ max-height: calc(100vh - 330px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="film-grain"></div>
+<div class="status-strip" id="statusStrip"></div>
+<!-- ============== HERO SPLASH ============== -->
+<div class="hero-screen" id="heroScreen">
+  <div class="hero-bg-img"></div>
+  <div class="hero-bg-veil"></div>
+
+  <div class="hero-topbar">
+    <button class="hero-nav-link" id="heroPlayLink">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 5v14M9 5v14M14 7v10M19 9v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span id="heroPlayText">NGHE NHẠC</span>
+    </button>
+    <div class="hero-lang" id="heroLang">
+      <button class="hero-lang-btn active" id="langViBtn">VI</button>
+      <span>/</span>
+      <button class="hero-lang-btn" id="langEnBtn">EN</button>
+    </div>
+  </div>
+
+  <div class="hero-center">
+    <div class="hero-divider"></div>
+    <div class="hero-tagline" id="heroTagline"><b>MCK 'HVL'</b> ALBUM ĐÃ ĐƯỢC PHÁT HÀNH</div>
+    <button class="hero-cta" id="heroEnterBtn">Nghe album →</button>
+    <button class="hero-credits-link" id="heroCreditsBtn">+ Xem credits</button>
+  </div>
+
+  <div class="hero-footer">
+    <span id="heroFooterLine1">BẢN QUYỀN © 2026 THUỘC VỀ MCK &amp; N0L4B3L COLLECTIVE</span>
+    <span id="heroFooterLine2">Web player cá nhân — không phải trang chính thức của N0L4B3L Collective</span>
+  </div>
+</div>
+
+<!-- ============== CREDITS SCREEN ============== -->
+<div class="credits-screen" id="creditsScreen">
+  <div class="credits-watermark">HVL</div>
+  <button class="credits-close" id="creditsCloseBtn">✕ Đóng</button>
+  <div class="credits-inner">
+    <div class="credits-heading">
+      <div class="credits-eyebrow" id="creditsEyebrow">Về album</div>
+      <h1>Credits</h1>
+      <p class="credits-sub" id="creditsSub">Đội ngũ sản xuất, đạo diễn hình ảnh và sáng tạo đứng sau dự án 'HVL'.</p>
+    </div>
+    <div class="landing-credits">
+      <div class="landing-section">
+        <h2>MUSIC PRODUCTION</h2>
+        <div class="landing-line"><span class="landing-highlight">Performed by</span> MCK ft. Tage</div>
+        <div class="landing-line"><span class="landing-highlight">Composer & songwriter</span> | MCK, Tage</div>
+        <div class="landing-line"><span class="landing-highlight">Music Producer</span> | maiki (AAAMS), fujibynight (AAAMS)</div>
+        <div class="landing-line"><span class="landing-highlight">Audio Mixing</span> | bui.linh.bui (Saigon Root Music)</div>
+        <div class="landing-line"><span class="landing-highlight">Audio Mastering</span> | TrinhNguyen.Win (Saigon Root Music)</div>
+        <div class="landing-line"><span class="landing-highlight">Guitarist</span> | Phí Quang Anh</div>
+        <div class="landing-line"><span class="landing-highlight">Vocal Editor</span> | Nemo (Saigon Root Music)</div>
+        <div class="landing-line">'HVL' Album Creative Direction | Trung Bảo (Fustic.) x Phương Vũ (Antiantiart)</div>
+      </div>
+      <div class="landing-section">
+        <h2>PRODUCTION HOUSE ANTIANTIART</h2>
+        <div class="landing-line"><span class="landing-highlight">Performed by</span> Yenjiivu</div>
+        <div class="landing-line"><span class="landing-highlight">Directed & Written by</span> Phương Vũ (Antiantiart)</div>
+        <div class="landing-line"><span class="landing-highlight">Director of Photography</span> | Đặng Thịnh (Antiantiart)</div>
+        <div class="landing-line"><span class="landing-highlight">Producer</span> | Tiến Dương (Antiantiart)</div>
+        <div class="landing-line"><span class="landing-highlight">Line Producer</span> | Chu Ánh Nguyệt, Ngọc Hà Nguyễn</div>
+        <div class="landing-line"><span class="landing-highlight">1st AD</span> | Hairan (Antiantiart)</div>
+        <div class="landing-line"><span class="landing-highlight">2nd AD</span> | Đức Hoàng</div>
+        <div class="landing-line"><span class="landing-highlight">Director’s Assistant</span> | Lam Hạ Vy (Antiantiart), Hồng Anh (Antiantiart), vuart (Antiantiart), Vân Đinh (Antiantiart)</div>
+        <div class="landing-line"><span class="landing-highlight">PA</span> | Quân Tô, Chi Đoàn, Đinh Hải Anh, Ngô Long, COR (Antiantiart), Thy Mai</div>
+      </div>
+      <div class="landing-section">
+        <h2>CAMERA & LIGHTING TEAM</h2>
+        <div class="landing-line"><span class="landing-highlight">Camera & Lighting Equipment</span> | Cine Hanoi, NAT Rental</div>
+        <div class="landing-line"><span class="landing-highlight">Camera Operators</span> | Đặng Thịnh (Antiantiart), Phương Vũ (Antiantiart)</div>
+        <div class="landing-line"><span class="landing-highlight">Gaffer</span> | Loà Tóong</div>
+        <div class="landing-line"><span class="landing-highlight">1st AC - Focus Puller</span> | Long Mai</div>
+        <div class="landing-line"><span class="landing-highlight">D.I.T</span> | Hà Minh Quang</div>
+        <div class="landing-line"><span class="landing-highlight">AC</span> | Vương Gầy, Quỳnh Lee, Ngô Bá Dũng, Cao An, Khánh Nguyễn</div>
+        <div class="landing-line"><span class="landing-highlight">Lighting</span> | Hưng Quách, Trung Thành, Hà Rích, Nguyễn Quốc Vương, Quách Ngọc Hiếu, Toản Bùi, Khánh Hói, Chiều Râu</div>
+        <div class="landing-line"><span class="landing-highlight">BTS</span> | Đặng Nguyễn Trung Anh (Antiantiart), trxxzie (Antiantiart), Sâu, Abi (Antiantiart)</div>
+      </div>
+      <div class="landing-section">
+        <h2>ART DEPARTMENT</h2>
+        <div class="landing-line"><span class="landing-highlight">Art Director</span> | Phương Vũ (Microwave Soups)</div>
+        <div class="landing-line"><span class="landing-highlight">Set Dresser</span> | Đỗ Tuân Team</div>
+        <div class="landing-line"><span class="landing-highlight">Animal Handler</span> | Kỵ xạ Việt Nam</div>
+        <div class="landing-line"><span class="landing-highlight">MAKEUP & FASHION</span></div>
+        <div class="landing-line"><span class="landing-highlight">MUA & SFX Artist</span> | Yenjivu</div>
+        <div class="landing-line"><span class="landing-highlight">Stylist</span> | Hoàng Ngọc Ngân Hằng, Phạm Anh, Lan Hương</div>
+      </div>
+      <div class="landing-section">
+        <h2>POST HOUSE | AAA POST PRODUCTION</h2>
+        <div class="landing-line"><span class="landing-highlight">Editor</span> | Mọc (Antiantiart)</div>
+        <div class="landing-line"><span class="landing-highlight">Post Producer</span> | Giovi (Antiantiart)</div>
+        <div class="landing-line"><span class="landing-highlight">2nd Editor</span> | ngiemingtin (Antiantiart), Zuy (Antiantiart)</div>
+        <div class="landing-line"><span class="landing-highlight">VFX Lead</span> | Mọc (Antiantiart)</div>
+        <div class="landing-line"><span class="landing-highlight">Online Artists</span> | Huy Nguyễn (Antiantiart), HADIIVFX (Antiantiart), Mọc (Antiantiart), ngọ chí (Antiantiart), hung.usedhishand (Antiantiart), Htomz (Antiantiart)</div>
+        <div class="landing-line"><span class="landing-highlight">SFX</span> | maiki (AAAMS), fujibynight (AAAMS), Tung Lam (AAAMS)</div>
+        <div class="landing-line"><span class="landing-highlight">Marketing Team</span> | Trúc Vi (Antiantiart), Abi (Antiantiart), Lilthu, ngân sociu</div>
+        <div class="landing-line"><span class="landing-highlight">Post Production Assistant</span> | Ximus Nguyễn (Antiantiart), Traan (Antiantiart), phuongminh (Antiantiart)</div>
+      </div>
+      <div class="landing-section">
+        <h2>COLOR HOUSE</h2>
+        <div class="landing-line"><span class="landing-highlight">Color House</span> | Bar None</div>
+        <div class="landing-line"><span class="landing-highlight">Colorist</span> | Son Dang (Bar None)</div>
+        <div class="landing-line"><span class="landing-highlight">GRAPHIC - FUSTIC.</span></div>
+        <div class="landing-line"><span class="landing-highlight">Branding Design Lead</span> | Trung Bảo (Fustic.)</div>
+        <div class="landing-line"><span class="landing-highlight">Graphic Design</span> | Trung Bảo (Fustic.) & Fustic. Design Team</div>
+      </div>
+    </div>
+
+    <div class="credits-enter-row">
+      <button class="hero-cta" id="creditsEnterBtn">Nghe album →</button>
+    </div>
+  </div>
+
+  <div class="hero-footer">
+    <span id="creditsFooterLine1">BẢN QUYỀN © 2026 THUỘC VỀ MCK &amp; N0L4B3L COLLECTIVE</span>
+    <span id="creditsFooterLine2">Đây là web player cá nhân — không phải trang chính thức của N0L4B3L Collective</span>
+  </div>
+</div>
+
+<div class="app">
+  <button class="sidebar-expand-btn" id="sidebarExpandBtn" title="Mở sidebar" aria-label="Mở sidebar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-row">
+      <div class="brand">HVL <small>The Second Album</small></div>
+      <button class="sidebar-toggle" id="sidebarToggleBtn" title="Thu gọn sidebar" aria-label="Thu gọn sidebar">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <button id="backHomeBtn" style="align-self:flex-start; background:none; border:none; color:var(--dim-2); cursor:pointer; font-family:'Space Mono', monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; padding:0 4px; display:flex; align-items:center; gap:6px;">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="backHomeLabel">Trang chủ</span>
+    </button>
+
+    <div class="side-search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#948d7d" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="#948d7d" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="sideSearch" type="text" placeholder="Tìm bài hát...">
+    </div>
+
+    <div class="album-card">
+      <img src="images/cover.jpg" alt="HVL">
+      <div>
+        <div class="ac-title">HVL</div>
+        <div class="ac-sub" id="albumSub">MCK · 30 bài</div>
+      </div>
+    </div>
+
+    <div class="side-label" id="sideLabel">Tracklist</div>
+    <div class="side-list" id="sideList"></div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="main-header">
+      <div class="main-header-bg"></div>
+      <div class="main-header-veil"></div>
+      <img class="mh-art" src="images/cover.jpg" alt="HVL cover">
+      <div class="mh-text">
+        <div class="mh-eyebrow" id="mhEyebrow">Album</div>
+        <div class="mh-title">HVL</div>
+        <div class="mh-meta" id="mhMetaText"><b>MCK</b> · 30 bài hát</div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="big-play" id="playAlbumBtn" aria-label="Phát album">
+        <svg id="playAlbumIcon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 5.5V18.5L19 12L8 5.5Z" fill="#e4ded0"/></svg>
+      </button>
+      <button class="icon-btn" id="shuffleBtn" aria-label="Trộn bài" title="Trộn bài">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 6h3.5l8 12H19M4 18h3.5l2-3M14.5 6H19M17 3l3 3-3 3M17 15l3 3-3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-toolbar">
+        <input class="filter-input" id="mainFilter" type="text" placeholder="Lọc bài hát...">
+      </div>
+      <div class="col-head">
+        <div style="text-align:center;">#</div>
+        <div id="colTitleLabel">Tiêu đề</div>
+        <div class="ch-dur" id="colDurLabel">Thời lượng</div>
+      </div>
+      <div id="trackList"></div>
+
+      <div class="credits-foot">
+        <span id="mainFooterCopy">BẢN QUYỀN @ 2026 THUỘC VỀ MCK &amp; N0L4B3L COLLECTIVE</span>
+        <span id="audioStatus">AUDIO:</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT NOW PLAYING PANEL -->
+  <aside class="nowplaying">
+    <div class="np-label" id="npLabel"><span class="dot"></span><span id="npLabelText">CHƯA PHÁT</span></div>
+    <div class="np-art-wrap">
+      <img id="npArtA" src="images/mosaic.jpg" alt="Now playing cover" style="opacity:1;">
+      <img id="npArtB" src="images/mosaic.jpg" alt="" style="opacity:0;">
+    </div>
+    <div>
+      <div class="np-title2" id="npTitle2">Chọn một bài hát</div>
+      <div class="np-sub2" id="npSub2">HVL</div>
+      <div class="np-meta" id="npMeta">Track 00</div>
+    </div>
+
+    <div class="np-divider"></div>
+
+    <div>
+      <div class="queue-label" id="queueLabel" style="margin-bottom:10px;">Tiếp theo</div>
+      <div class="queue-list" id="queueList"></div>
+    </div>
+  </aside>
+
+  <!-- BOTTOM PLAYER BAR -->
+  <div class="player-bar">
+    <div class="pb-now">
+      <img id="pbArt" src="images/mosaic.jpg" alt="">
+      <div class="pb-text">
+        <div class="pb-title" id="pbTitle">Chưa phát</div>
+        <div class="pb-artist">MCK</div>
+      </div>
+    </div>
+
+    <div class="pb-center">
+      <div class="pb-btns">
+        <button class="pb-btn" id="shuffleBtn2" aria-label="Trộn bài">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 6h3.5l8 12H19M4 18h3.5l2-3M14.5 6H19M17 3l3 3-3 3M17 15l3 3-3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="pb-btn" id="prevBtn" aria-label="Bài trước">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M6 5v14M20 5L9 12l11 7V5Z" fill="currentColor"/></svg>
+        </button>
+        <button class="pb-btn pb-play" id="playBtn" aria-label="Phát/Tạm dừng">
+          <svg id="playIcon" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 5.5V18.5L19 12L8 5.5Z" fill="currentColor"/></svg>
+        </button>
+        <button class="pb-btn" id="nextBtn" aria-label="Bài tiếp theo">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M18 5v14M4 5l11 7-11 7V5Z" fill="currentColor"/></svg>
+        </button>
+        <button class="pb-btn" id="repeatBtn" aria-label="Lặp lại">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M17 2l4 4-4 4M3 11V9a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 01-4 4H3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="pb-scrub-row">
+        <span class="pb-time" id="curTime">0:00</span>
+        <div class="pb-scrub" id="scrubTrack">
+          <div class="rail"></div>
+          <div class="xfade-zone" id="xfadeZone"></div>
+          <div class="fill" id="scrubFill"></div>
+          <div class="knob" id="scrubKnob"></div>
+        </div>
+        <span class="pb-time end" id="durTime">--:--</span>
+      </div>
+    </div>
+
+    <div class="pb-right">
+      <div class="xfade-pill on" id="xfadePill" title="Bấm để đổi thời gian chuyển bài">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M3 7h6l3 10h9M3 17h6l3-10h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="xfadeLabel">Chuyển bài 4s</span>
+      </div>
+      <div class="pb-vol">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 5V4L8 9H4Z" fill="#948d7d"/></svg>
+        <div class="pb-vol-track" id="volTrack">
+          <div class="rail"></div>
+          <div class="fill" id="volFill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<audio id="audioA" preload="none"></audio>
+<audio id="audioB" preload="none"></audio>
+
+<script>
+const TRACKS = [
+  {n:1, title:"Elegie"},
+  {n:2, title:"IDK"},
+  {n:3, title:"Wtf Bby I'm Lit"},
+  {n:4, title:"Anh Không Muốn Nó Dễ Dàng"},
+  {n:5, title:"Baby", feat:"feat. marzuz"},
+  {n:6, title:"Yêu Anh Giết Anh"},
+  {n:7, title:"Mắt Môi Tay Chân", feat:"feat. Tage"},
+  {n:8, title:"Đao Của Anh Vừa"},
+  {n:9, title:"Là Gì Của Nhau"},
+  {n:10, title:"Night In Prague"},
+  {n:11, title:"Một Cái Ôm"},
+  {n:12, title:"Liệm"},
+  {n:13, title:"Nếu Như Ta Chẳng Còn", feat:"ft. A$AP Ướt Mi"},
+  {n:14, title:"Ai Mới Là Kẻ Xấu Xa"},
+  {n:15, title:"Slippery", feat:"ft. Tùng Dương"},
+  {n:16, title:"Intenpol"},
+  {n:17, title:"Tây Thi"},
+  {n:18, title:"Hút Và Hút"},
+  {n:19, title:"Dưa Chua"},
+  {n:20, title:"Xa Xôi", feat:"ft. Obito"},
+  {n:21, title:"Che Phủ"},
+  {n:22, title:"Oanh M = Thuoc"},
+  {n:23, title:"Ghet Xog Lai Thik"},
+  {n:24, title:"Nhìn Kẻ Thù Của Tao"},
+  {n:25, title:"Envy", feat:"ft. THANHDRAW"},
+  {n:26, title:"Cảm Ơn"},
+  {n:27, title:"Không Cần Lo Cho Tao"},
+  {n:28, title:"Huh", feat:"ft. RPT ORIJINN & THANHDRAW"},
+  {n:29, title:"Nguyễn Văn Mười"},
+  {n:30, title:"Thịt Lợn"},
+];
+
+const AUDIO_FORMATS = [
+  {ext:'mp3', mime:'audio/mpeg'},
+  {ext:'m4a', mime:'audio/mp4; codecs="mp4a.40.2"'},
+  {ext:'flac', mime:'audio/flac'},
+];
+
+const SUPPORTED_AUDIO_FORMATS = (() => {
+  const probe = document.createElement('audio');
+  return AUDIO_FORMATS.filter(f => probe.canPlayType(f.mime) !== '');
+})();
+
+function trackAudioCandidates(n){
+  const id = String(n).padStart(2,'0');
+  const formats = SUPPORTED_AUDIO_FORMATS.length ? SUPPORTED_AUDIO_FORMATS : [AUDIO_FORMATS[AUDIO_FORMATS.length - 1]];
+  return formats.map(f => `audio/${id}.${f.ext}`);
+}
+
+function loadTrackSource(el, n, { autoplay = false } = {}){
+  const candidates = trackAudioCandidates(n);
+  el.dataset.track = n;
+  el._audioCandidates = candidates;
+  el._audioRetrying = false;
+
+  const tryCandidate = () => {
+    if (!el._audioCandidates.length) return false;
+    el._audioRetrying = true;
+    el.src = el._audioCandidates.shift();
+    el.load();
+    return true;
+  };
+
+  const onError = () => {
+    if (tryCandidate()) return;
+    el._audioRetrying = false;
+  };
+
+  if (el._audioCandidateErrorHandler){
+    el.removeEventListener('error', el._audioCandidateErrorHandler);
+  }
+  el._audioCandidateErrorHandler = onError;
+  el.addEventListener('error', onError);
+
+  tryCandidate();
+
+  if (autoplay){
+    return el.play();
+  }
+}
+
+function imgSrc(n){ return 'images/' + String(n).padStart(2,'0') + '.jpg'; }
+function fullTitle(t){ return String(t.n).padStart(2,'0') + '. ' + t.title + (t.feat ? ' (' + t.feat + ')' : ''); }
+
+// ---- build main track table ----
+const listEl = document.getElementById('trackList');
+TRACKS.forEach(t => {
+  const row = document.createElement('div');
+  row.className = 'track-row';
+  row.dataset.n = t.n;
+  row.dataset.search = (t.title + ' ' + (t.feat||'')).toLowerCase();
+  row.innerHTML = `
+    <div class="t-num">
+      <span class="idx">${String(t.n).padStart(2,'0')}</span>
+      <svg class="t-icon" width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M8 5.5V18.5L19 12L8 5.5Z" fill="currentColor"/></svg>
+    </div>
+    <div class="t-main">
+      <img class="t-thumb" src="${imgSrc(t.n)}" alt="">
+      <div class="t-text">
+        <div class="t-title">${t.title}</div>
+        ${t.feat ? `<div class="t-feat">${t.feat}</div>` : ''}
+      </div>
+    </div>
+    <div class="t-dur">--:--</div>
+  `;
+  row.addEventListener('click', () => userSelectTrack(t.n));
+  listEl.appendChild(row);
+});
+
+// ---- build sidebar quick list ----
+const sideListEl = document.getElementById('sideList');
+TRACKS.forEach(t => {
+  const row = document.createElement('div');
+  row.className = 'side-track';
+  row.dataset.n = t.n;
+  row.dataset.search = (t.title + ' ' + (t.feat||'')).toLowerCase();
+  row.innerHTML = `<span class="stn">${String(t.n).padStart(2,'0')}</span><span class="stt">${t.title}</span>`;
+  row.addEventListener('click', () => userSelectTrack(t.n));
+  sideListEl.appendChild(row);
+});
+
+/* =========================================================
+   DUAL-DECK CROSSFADE ENGINE — plain <audio>.volume ramping.
+
+   NOTE: an earlier version used the Web Audio API
+   (AudioContext + createMediaElementSource) to do the fade.
+   That breaks silently when the page is opened directly as a
+   local file (file://) in Chrome, because Web Audio treats
+   local files as cross-origin and mutes the graph — no error,
+   just silence. Ramping `.volume` on two plain <audio>
+   elements instead works everywhere, including file://, with
+   no server needed.
+   ========================================================= */
+const deckEls = [document.getElementById('audioA'), document.getElementById('audioB')];
+
+let activeDeck = 0;      // index of the deck currently treated as "the track" for UI
+let currentN = null;
+let isTransitioning = false;
+let masterVolume = 0.8;
+let fadeRAF = null;
+
+let crossfadeDurations = [0, 3, 6, 10]; // 0 = tắt, còn lại là số giây chuyển bài
+let xfadeIdx = 1; // mặc định bật crossfade 3s, giống Apple Music/Spotify
+let crossfadeDuration = crossfadeDurations[xfadeIdx];
+
+let shuffleOn = false;
+let repeatMode = 0; // 0 off, 1 all, 2 one
+
+function fmt(s){
+  if (!isFinite(s) || isNaN(s)) return '--:--';
+  const m = Math.floor(s/60), sec = Math.floor(s%60);
+  return m + ':' + String(sec).padStart(2,'0');
+}
+
+// ---- UI refs ----
+const playBtn = document.getElementById('playBtn');
+const playIcon = document.getElementById('playIcon');
+const playAlbumBtn = document.getElementById('playAlbumBtn');
+const playAlbumIcon = document.getElementById('playAlbumIcon');
+const shuffleBtn = document.getElementById('shuffleBtn');
+const shuffleBtn2 = document.getElementById('shuffleBtn2');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const repeatBtn = document.getElementById('repeatBtn');
+
+const npArtA = document.getElementById('npArtA');
+const npArtB = document.getElementById('npArtB');
+const npArtEls = [npArtA, npArtB];
+let npFront = 0;
+
+const npTitle2 = document.getElementById('npTitle2');
+const npSub2 = document.getElementById('npSub2');
+const npMeta = document.getElementById('npMeta');
+const npLabel = document.getElementById('npLabel');
+const npLabelText = document.getElementById('npLabelText');
+const queueList = document.getElementById('queueList');
+
+const pbArt = document.getElementById('pbArt');
+const pbTitle = document.getElementById('pbTitle');
+const pbArtist = document.querySelector('.pb-artist');
+const audioStatus = document.getElementById('audioStatus');
+const pbPlayBtn = document.querySelector('.pb-play');
+const backHomeLabel = document.getElementById('backHomeLabel');
+const colTitleLabel = document.getElementById('colTitleLabel');
+const colDurLabel = document.getElementById('colDurLabel');
+const mainFilter = document.getElementById('mainFilter');
+
+const preloadedImages = [];
+const preloadedAudio = [];
+const PRELOAD_COUNT = 2;
+
+const curTimeEl = document.getElementById('curTime');
+const durTimeEl = document.getElementById('durTime');
+const scrubFill = document.getElementById('scrubFill');
+const scrubKnob = document.getElementById('scrubKnob');
+const scrubTrack = document.getElementById('scrubTrack');
+const xfadeZone = document.getElementById('xfadeZone');
+const volFill = document.getElementById('volFill');
+let scrubHovering = false;
+const volTrack = document.getElementById('volTrack');
+const statusStrip = document.getElementById('statusStrip');
+const xfadePill = document.getElementById('xfadePill');
+const xfadeLabel = document.getElementById('xfadeLabel');
+const heroScreen = document.getElementById('heroScreen');
+const creditsScreen = document.getElementById('creditsScreen');
+const heroPlayLink = document.getElementById('heroPlayLink');
+const heroPlayText = document.getElementById('heroPlayText');
+const heroEnterBtn = document.getElementById('heroEnterBtn');
+const heroCreditsBtn = document.getElementById('heroCreditsBtn');
+const heroFooterLine1 = document.getElementById('heroFooterLine1');
+const heroFooterLine2 = document.getElementById('heroFooterLine2');
+const creditsCloseBtn = document.getElementById('creditsCloseBtn');
+const creditsEyebrow = document.getElementById('creditsEyebrow');
+const creditsSub = document.getElementById('creditsSub');
+const creditsEnterBtn = document.getElementById('creditsEnterBtn');
+const creditsFooterLine1 = document.getElementById('creditsFooterLine1');
+const creditsFooterLine2 = document.getElementById('creditsFooterLine2');
+const backHomeBtn = document.getElementById('backHomeBtn');
+const langViBtn = document.getElementById('langViBtn');
+const langEnBtn = document.getElementById('langEnBtn');
+const sideLabel = document.getElementById('sideLabel');
+const albumSub = document.getElementById('albumSub');
+const mhEyebrow = document.getElementById('mhEyebrow');
+const mhMetaText = document.getElementById('mhMetaText');
+const queueLabel = document.getElementById('queueLabel');
+const mainFooterCopy = document.getElementById('mainFooterCopy');
+const sideSearch = document.getElementById('sideSearch');
+
+const UI_TEXT = {
+  vi: {
+    heroPlay: 'NGHE NHẠC',
+    heroTagline: "<b>MCK 'HVL'</b> ALBUM ĐÃ ĐƯỢC PHÁT HÀNH",
+    heroEnter: 'Nghe album →',
+    heroCredits: '+ Xem credits',
+    heroFooter1: 'BẢN QUYỀN © 2026 THUỘC VỀ MCK & N0L4B3L COLLECTIVE',
+    heroFooter2: 'Web player cá nhân — không phải trang chính thức của N0L4B3L Collective',
+    creditsClose: '✕ Đóng',
+    creditsEyebrow: 'Về album',
+    creditsSub: "Đội ngũ sản xuất, đạo diễn hình ảnh và sáng tạo đứng sau dự án 'HVL'.",
+    sideSearchPlaceholder: 'Tìm bài hát...',
+    mainFilterPlaceholder: 'Lọc bài hát...',
+    albumSub: 'MCK · 30 bài',
+    sideLabel: 'Tracklist',
+    backHome: 'Trang chủ',
+    colTitle: 'Tiêu đề',
+    colDur: 'Thời lượng',
+    mhEyebrow: 'Album',
+    mhMeta: '<b>MCK</b> · 30 bài hát',
+    queueLabel: 'Tiếp theo',
+    mainFooterCopy: 'BẢN QUYỀN @ 2026 THUỘC VỀ MCK & N0L4B3L COLLECTIVE',
+    notPlaying: 'CHƯA PHÁT',
+    nowPlayingState: 'ĐANG PHÁT',
+    pausedState: 'TẠM DỪNG',
+    trackPrefix: 'TRACK',
+    shuffleLabel: 'Trộn',
+    repeatLabel: 'Lặp lại',
+    shuffleOn: 'Bật',
+    shuffleOff: 'Tắt',
+    repeatOff: 'Tắt',
+    repeatAll: 'Cả album',
+    repeatOne: '1 bài',
+    xfadeTitle: 'Bấm để đổi thời gian chuyển bài',
+    xfadeOff: 'Chuyển bài: tắt',
+    xfadeOn: 'Chuyển bài',
+    audioStatusLabel: 'AUDIO:',
+    autoplayBlocked: 'Trình duyệt chặn tự phát — bấm nút Play để nghe.',
+    repeatTitleOff: 'Lặp lại: tắt',
+    repeatTitleAll: 'Lặp lại: cả album',
+    repeatTitleOne: 'Lặp lại: 1 bài',
+    shuffleAriaLabel: 'Trộn bài',
+    prevAriaLabel: 'Bài trước',
+    nextAriaLabel: 'Bài tiếp theo',
+    playPauseAriaLabel: 'Phát/Tạm dừng',
+    playAlbumAriaLabel: 'Phát album',
+    repeatAriaLabel: 'Lặp lại',
+    creditsEnter: 'Nghe album →',
+    pickTrack: 'Chọn một bài hát'
+  },
+  en: {
+    heroPlay: 'LISTEN',
+    heroTagline: "<b>MCK 'HVL'</b> ALBUM RELEASED",
+    heroEnter: 'Listen to album →',
+    heroCredits: '+ View credits',
+    heroFooter1: 'COPYRIGHT © 2026 OWNED BY MCK & N0L4B3L COLLECTIVE',
+    heroFooter2: 'This is a personal web player — not the official page of N0L4B3L Collective',
+    creditsClose: '✕ Close',
+    creditsEyebrow: 'About the album',
+    creditsSub: "The production, visual direction, and creative team behind the 'HVL' project.",
+    sideSearchPlaceholder: 'Search tracks...',
+    mainFilterPlaceholder: 'Filter tracks...',
+    albumSub: 'MCK · 30 tracks',
+    sideLabel: 'Tracklist',
+    backHome: 'Home',
+    colTitle: 'Title',
+    colDur: 'Duration',
+    mhEyebrow: 'Album',
+    mhMeta: '<b>MCK</b> · 30 tracks',
+    queueLabel: 'Up next',
+    mainFooterCopy: 'COPYRIGHT @ 2026 OWNED BY MCK & N0L4B3L COLLECTIVE',
+    notPlaying: 'NOT PLAYING',
+    nowPlayingState: 'NOW PLAYING',
+    pausedState: 'PAUSED',
+    trackPrefix: 'TRACK',
+    shuffleLabel: 'Shuffle',
+    repeatLabel: 'Repeat',
+    shuffleOn: 'On',
+    shuffleOff: 'Off',
+    repeatOff: 'Off',
+    repeatAll: 'All',
+    repeatOne: 'One',
+    xfadeTitle: 'Click to change crossfade duration',
+    xfadeOff: 'Crossfade: off',
+    xfadeOn: 'Crossfade',
+    audioStatusLabel: 'AUDIO:',
+    autoplayBlocked: 'Autoplay blocked by browser — press Play to listen.',
+    repeatTitleOff: 'Repeat: off',
+    repeatTitleAll: 'Repeat: all',
+    repeatTitleOne: 'Repeat: one',
+    shuffleAriaLabel: 'Shuffle',
+    prevAriaLabel: 'Previous track',
+    nextAriaLabel: 'Next track',
+    playPauseAriaLabel: 'Play/Pause',
+    playAlbumAriaLabel: 'Play album',
+    repeatAriaLabel: 'Repeat',
+    creditsEnter: 'Listen to album →',
+    pickTrack: 'Pick a track'
+  }
+};
+
+let currentLang = 'vi';
+
+function setLanguage(lang) {
+  if (lang !== 'vi' && lang !== 'en') return;
+  currentLang = lang;
+  const copy = UI_TEXT[lang];
+
+  heroPlayText.textContent = copy.heroPlay;
+  document.getElementById('heroTagline').innerHTML = copy.heroTagline;
+  heroEnterBtn.textContent = copy.heroEnter;
+  heroCreditsBtn.textContent = copy.heroCredits;
+  heroFooterLine1.textContent = copy.heroFooter1;
+  heroFooterLine2.textContent = copy.heroFooter2;
+  creditsCloseBtn.textContent = copy.creditsClose;
+  creditsEnterBtn.textContent = copy.creditsEnter;
+  creditsFooterLine1.textContent = copy.heroFooter1;
+  creditsFooterLine2.textContent = copy.heroFooter2;
+  creditsEyebrow.textContent = copy.creditsEyebrow;
+  creditsSub.textContent = copy.creditsSub;
+  sideSearch.placeholder = copy.sideSearchPlaceholder;
+  mainFilter.placeholder = copy.mainFilterPlaceholder;
+  albumSub.textContent = copy.albumSub;
+  sideLabel.textContent = copy.sideLabel;
+  backHomeLabel.textContent = copy.backHome;
+  colTitleLabel.textContent = copy.colTitle;
+  colDurLabel.textContent = copy.colDur;
+  mhEyebrow.textContent = copy.mhEyebrow;
+  mhMetaText.innerHTML = copy.mhMeta;
+  queueLabel.textContent = copy.queueLabel;
+  mainFooterCopy.textContent = copy.mainFooterCopy;
+  npTitle2.textContent = currentN ? npTitle2.textContent : copy.pickTrack;
+  playAlbumBtn.setAttribute('aria-label', copy.playAlbumAriaLabel);
+  playAlbumBtn.title = copy.playAlbumAriaLabel;
+  shuffleBtn.setAttribute('aria-label', copy.shuffleAriaLabel);
+  shuffleBtn.title = copy.shuffleAriaLabel;
+  shuffleBtn2.setAttribute('aria-label', copy.shuffleAriaLabel);
+  prevBtn.setAttribute('aria-label', copy.prevAriaLabel);
+  playBtn.setAttribute('aria-label', copy.playPauseAriaLabel);
+  nextBtn.setAttribute('aria-label', copy.nextAriaLabel);
+  repeatBtn.setAttribute('aria-label', copy.repeatAriaLabel);
+  repeatBtn.title = repeatMode === 0 ? copy.repeatTitleOff : repeatMode === 1 ? copy.repeatTitleAll : copy.repeatTitleOne;
+  xfadePill.title = copy.xfadeTitle;
+  xfadeLabel.textContent = crossfadeDuration === 0 ? copy.xfadeOff : `${copy.xfadeOn} ${crossfadeDuration}s`;
+
+  langViBtn.classList.toggle('active', lang === 'vi');
+  langEnBtn.classList.toggle('active', lang === 'en');
+
+  if (currentN) {
+    updateNowPlayingUI(currentN);
+  } else {
+    npLabelText.textContent = copy.notPlaying;
+    pbTitle.textContent = copy.notPlaying;
+    updatePlaybackStateInfo();
+  }
+}
+
+langViBtn.addEventListener('click', () => setLanguage('vi'));
+langEnBtn.addEventListener('click', () => setLanguage('en'));
+setLanguage(currentLang);
+
+function goToHero(){
+  heroScreen.style.display = 'flex';
+  creditsScreen.style.display = 'none';
+  document.body.classList.add('landing-active');
+}
+function goToCredits(){
+  heroScreen.style.display = 'none';
+  creditsScreen.style.display = 'block';
+  creditsScreen.scrollTop = 0;
+  document.body.classList.add('landing-active');
+}
+function goToPlayer(){
+  heroScreen.style.display = 'none';
+  creditsScreen.style.display = 'none';
+  document.body.classList.remove('landing-active');
+}
+
+heroPlayLink.addEventListener('click', goToPlayer);
+heroEnterBtn.addEventListener('click', goToPlayer);
+heroCreditsBtn.addEventListener('click', goToCredits);
+creditsCloseBtn.addEventListener('click', goToHero);
+creditsEnterBtn.addEventListener('click', goToPlayer);
+backHomeBtn.addEventListener('click', goToHero);
+
+const appEl = document.querySelector('.app');
+const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+const sidebarExpandBtn = document.getElementById('sidebarExpandBtn');
+sidebarToggleBtn.addEventListener('click', () => appEl.classList.add('sidebar-collapsed'));
+sidebarExpandBtn.addEventListener('click', () => appEl.classList.remove('sidebar-collapsed'));
+
+goToHero(); // start on the splash screen
+
+function setPlayIconState(playing){
+  const path = playing
+    ? 'M7 5H10V19H7V5ZM14 5H17V19H14V5Z'
+    : 'M8 5.5V18.5L19 12L8 5.5Z';
+  playIcon.innerHTML = `<path d="${path}" fill="currentColor"/>`;
+  playAlbumIcon.innerHTML = `<path d="${path}" fill="#e4ded0"/>`;
+  pbPlayBtn.classList.toggle('playing', playing);
+}
+
+function renderQueue(){
+  queueList.innerHTML = '';
+  if (!currentN) return;
+  const idx = TRACKS.findIndex(t => t.n === currentN);
+  for (let i = 1; i <= 5; i++){
+    const t = TRACKS[(idx + i) % TRACKS.length];
+    const row = document.createElement('div');
+    row.className = 'queue-row';
+    row.innerHTML = `
+      <span class="qn">${String(t.n).padStart(2,'0')}</span>
+      <img src="${imgSrc(t.n)}" alt="">
+      <span class="qt">${t.title}</span>
+    `;
+    row.addEventListener('click', () => userSelectTrack(t.n));
+    queueList.appendChild(row);
+  }
+}
+
+function updateNowPlayingUI(n){
+  const t = TRACKS.find(x => x.n === n);
+  if (!t) return;
+  const backIdx = 1 - npFront;
+  npArtEls[backIdx].src = imgSrc(n);
+  npArtEls[backIdx].style.opacity = '1';
+  npArtEls[npFront].style.opacity = '0';
+  npFront = backIdx;
+
+  npTitle2.style.opacity = '0.5';
+  npTitle2.style.transform = 'translateY(6px)';
+  npSub2.style.opacity = '0.5';
+  npSub2.style.transform = 'translateY(6px)';
+  npMeta.style.opacity = '0.5';
+  npMeta.style.transform = 'translateY(6px)';
+  pbArt.classList.add('swapping');
+  setTimeout(() => {
+    pbArt.src = imgSrc(n);
+    requestAnimationFrame(() => pbArt.classList.remove('swapping'));
+  }, 140);
+  const copy = UI_TEXT[currentLang];
+  pbTitle.textContent = fullTitle(t);
+  pbArtist.textContent = 'MCK';
+  audioStatus.textContent = `${copy.audioStatusLabel} ${copy.nowPlayingState}: ${fullTitle(t)}`;
+  npLabelText.textContent = `${copy.nowPlayingState} · ${copy.trackPrefix} ${String(n).padStart(2,'0')}`;
+  npMeta.textContent = `${copy.trackPrefix} ${String(n).padStart(2,'0')} · ${copy.shuffleLabel}: ${shuffleOn ? copy.shuffleOn : copy.shuffleOff} · ${copy.repeatLabel}: ${repeatMode === 0 ? copy.repeatOff : repeatMode === 1 ? copy.repeatAll : copy.repeatOne}`;
+  const img = npArtEls[1 - npFront];
+  img.style.transform = 'scale(1.04)';
+  requestAnimationFrame(() => {
+    npTitle2.textContent = t.title;
+    npSub2.textContent = 'MCK' + (t.feat ? ' · ' + t.feat : '') ;
+    npTitle2.style.opacity = '1';
+    npTitle2.style.transform = 'translateY(0)';
+    npSub2.style.opacity = '1';
+    npSub2.style.transform = 'translateY(0)';
+    npMeta.style.opacity = '1';
+    npMeta.style.transform = 'translateY(0)';
+    img.style.transform = 'scale(1)';
+  });
+  preloadAssets(n);
+}
+
+function highlightRow(n){
+  document.querySelectorAll('.track-row').forEach(r => r.classList.toggle('active', Number(r.dataset.n) === n));
+  document.querySelectorAll('.side-track').forEach(r => r.classList.toggle('active', Number(r.dataset.n) === n));
+}
+
+function nextIndexFrom(idx){
+  if (shuffleOn){
+    if (TRACKS.length <= 1) return idx;
+    let r;
+    do { r = Math.floor(Math.random() * TRACKS.length); } while (r === idx);
+    return r;
+  }
+  return (idx + 1) % TRACKS.length;
+}
+
+function describeAudioError(el){
+  if (!el.error) return 'Không phát được file âm thanh.';
+  switch (el.error.code){
+    case 1: return 'Việc tải file bị hủy.';
+    case 2: return 'Lỗi mạng khi tải file.';
+    case 3: return 'Trình duyệt không giải mã được file này (định dạng FLAC có thể không được hỗ trợ trên trình duyệt/thiết bị này).';
+    case 4: return 'Không tìm thấy file — kiểm tra lại tên file trong thư mục audio/ (đúng dạng 01.flac, 02.flac...).';
+    default: return 'Lỗi không xác định khi phát file.';
+  }
+}
+
+function cancelFade(){
+  if (fadeRAF) { cancelAnimationFrame(fadeRAF); fadeRAF = null; }
+}
+
+/* Core: switch to track n. If a track is already playing and
+   crossfadeDuration > 0, ramp .volume between decks; otherwise
+   hard-switch instantly. */
+function goToTrack(n, allowCrossfade = true){
+  const doCrossfade = allowCrossfade && currentN !== null && crossfadeDuration > 0;
+
+  if (!doCrossfade){
+    cancelFade();
+    isTransitioning = false;
+    const el = deckEls[activeDeck];
+    const otherEl = deckEls[1 - activeDeck];
+    otherEl.pause();
+    otherEl.volume = 0;
+
+    const prevN = currentN;
+    const playPromise = loadTrackSource(el, n, { autoplay: true });
+    el.currentTime = 0;
+    el.volume = masterVolume;
+    if (playPromise) playPromise.catch(err => {
+      if (err && err.name === 'NotAllowedError'){
+        currentN = prevN;
+        updateNowPlayingUI(prevN);
+        highlightRow(prevN);
+        statusStrip.textContent = UI_TEXT[currentLang].autoplayBlocked;
+        statusStrip.style.display = 'block';
+      }
+    });
+    currentN = n;
+    updateNowPlayingUI(n);
+    highlightRow(n);
+    renderQueue();
+    return;
+  }
+
+  // --- crossfade path ---
+  if (isTransitioning){
+    // A fade was already running (e.g. user hit "next" twice quickly, or
+    // skipped again before the previous crossfade finished). Instead of
+    // silently ignoring this click, snap the in-flight fade to completion
+    // immediately, then start a fresh crossfade into the newly requested
+    // track — so every click is honored and nothing feels unresponsive.
+    cancelFade();
+    const finishedNewEl = deckEls[activeDeck];
+    const finishedOldEl = deckEls[1 - activeDeck];
+    finishedOldEl.pause();
+    finishedOldEl.volume = 0;
+    finishedNewEl.volume = masterVolume;
+    isTransitioning = false;
+  }
+
+  isTransitioning = true;
+  cancelFade();
+
+  const oldDeck = activeDeck;
+  const newDeck = 1 - activeDeck;
+  const oldEl = deckEls[oldDeck];
+  const newEl = deckEls[newDeck];
+  const prevN = currentN;
+
+  const loadPromise = loadTrackSource(newEl, n, { autoplay: true });
+  newEl.currentTime = 0;
+  newEl.volume = 0;
+
+  // If the incoming track fails to play/decode mid-fade, abort the
+  // transition and stay on the track that's still actually audible,
+  // instead of fading it into silence.
+  const onNewElError = () => {
+    if (!isTransitioning) return;
+    cancelFade();
+    newEl.pause();
+    newEl.volume = 0;
+    oldEl.volume = masterVolume;
+    isTransitioning = false;
+    activeDeck = oldDeck;
+    currentN = prevN;
+    updateNowPlayingUI(prevN);
+    highlightRow(prevN);
+    renderQueue();
+    statusStrip.textContent = describeAudioError(newEl);
+    statusStrip.style.display = 'block';
+  };
+  newEl.addEventListener('error', onNewElError, { once: true });
+
+  const playPromise = newEl.play();
+  const beginFade = () => {
+    newEl.removeEventListener('error', onNewElError);
+    const startTime = performance.now();
+    const durMs = crossfadeDuration * 1000;
+    const startVol = oldEl.volume;
+    function step(now){
+      const p = Math.min(1, (now - startTime) / durMs);
+      // equal-power curve (like Spotify/Apple Music) — keeps perceived
+      // loudness constant through the fade instead of dipping in the middle
+      const fadeIn = Math.sin(p * Math.PI / 2);
+      const fadeOut = Math.cos(p * Math.PI / 2);
+      newEl.volume = masterVolume * fadeIn;
+      oldEl.volume = startVol * fadeOut;
+      if (p < 1){
+        fadeRAF = requestAnimationFrame(step);
+      } else {
+        oldEl.pause();
+        oldEl.volume = 0;
+        isTransitioning = false;
+        fadeRAF = null;
+      }
+    }
+    fadeRAF = requestAnimationFrame(step);
+  };
+
+  if (playPromise){
+    playPromise.then(beginFade).catch(err => {
+      if (err && err.name === 'NotAllowedError'){
+        newEl.removeEventListener('error', onNewElError);
+        isTransitioning = false;
+        activeDeck = oldDeck;
+        currentN = prevN;
+        updateNowPlayingUI(prevN);
+        highlightRow(prevN);
+        renderQueue();
+        statusStrip.textContent = UI_TEXT[currentLang].autoplayBlocked;
+        statusStrip.style.display = 'block';
+      }
+    });
+  } else {
+    beginFade();
+  }
+
+  activeDeck = newDeck;
+  currentN = n;
+  updateNowPlayingUI(n);
+  highlightRow(n);
+  renderQueue();
+}
+
+function userSelectTrack(n){ goToTrack(n, false); }
+
+playBtn.addEventListener('click', () => {
+  if (!currentN) { goToTrack(1, true); return; }
+  const el = deckEls[activeDeck];
+  if (el.paused) el.play().catch(()=>{}); else el.pause();
+});
+playAlbumBtn.addEventListener('click', () => {
+  if (currentN) {
+    const el = deckEls[activeDeck];
+    if (!el.paused) { el.pause(); return; }
+    el.play().catch(()=>{});
+    return;
+  }
+  goToTrack(1);
+});
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (!currentN) return;
+  const idx = TRACKS.findIndex(t => t.n === currentN);
+  goToTrack(TRACKS[(idx - 1 + TRACKS.length) % TRACKS.length].n);
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (!currentN) return;
+  const idx = TRACKS.findIndex(t => t.n === currentN);
+  goToTrack(TRACKS[nextIndexFrom(idx)].n);
+});
+
+function updatePlaybackStateInfo(){
+  const copy = UI_TEXT[currentLang];
+  if (currentN){
+    npMeta.textContent = `${copy.trackPrefix} ${String(currentN).padStart(2,'0')} · ${copy.shuffleLabel}: ${shuffleOn ? copy.shuffleOn : copy.shuffleOff} · ${copy.repeatLabel}: ${repeatMode === 0 ? copy.repeatOff : repeatMode === 1 ? copy.repeatAll : copy.repeatOne}`;
+    audioStatus.textContent = `${copy.audioStatusLabel} ${copy.nowPlayingState}: ${fullTitle(TRACKS.find(t => t.n === currentN))}`;
+  } else {
+    npMeta.textContent = `${copy.shuffleLabel}: ${shuffleOn ? copy.shuffleOn : copy.shuffleOff} · ${copy.repeatLabel}: ${repeatMode === 0 ? copy.repeatOff : repeatMode === 1 ? copy.repeatAll : copy.repeatOne}`;
+    audioStatus.textContent = copy.audioStatusLabel;
+  }
+}
+
+function preloadAssets(n){
+  TRACKS.forEach(t => {
+    if (!preloadedImages[t.n]){
+      const img = new Image();
+      img.src = imgSrc(t.n);
+      preloadedImages[t.n] = img;
+    }
+  });
+  preloadedAudio.length = 0;
+  for (let i = 1; i <= PRELOAD_COUNT; i++){
+    const next = TRACKS[(TRACKS.findIndex(t => t.n === n) + i) % TRACKS.length].n;
+    if (!preloadedAudio[next]){
+      const audio = new Audio();
+      // 'auto' thực sự tải dữ liệu âm thanh (không chỉ metadata) vào
+      // cache của trình duyệt, để lúc crossfade bắt đầu, deck mới
+      // set cùng URL sẽ phát ngay từ cache thay vì phải tải lại từ đầu.
+      audio.preload = 'auto';
+      loadTrackSource(audio, next);
+      preloadedAudio[next] = audio;
+    }
+  }
+}
+
+function toggleShuffle(){
+  shuffleOn = !shuffleOn;
+  shuffleBtn.classList.toggle('active', shuffleOn);
+  shuffleBtn2.classList.toggle('active', shuffleOn);
+  updatePlaybackStateInfo();
+}
+shuffleBtn.addEventListener('click', toggleShuffle);
+shuffleBtn2.addEventListener('click', toggleShuffle);
+
+function safePlay(el){
+  if (!el) return Promise.resolve();
+  if (!el.paused) return Promise.resolve();
+  return el.play().catch(() => {});
+}
+
+function maybeAdvanceTrack(force = false){
+  if (!currentN) return;
+  const el = deckEls[activeDeck];
+  if (!el) return;
+  if (!Number.isFinite(el.duration) || el.duration <= 0) return;
+
+  const reachedEnd = force || el.ended || (el.currentTime >= el.duration - 0.35);
+  if (!reachedEnd) return;
+
+  if (repeatMode === 2) {
+    el.currentTime = 0;
+    safePlay(el);
+    return;
+  }
+
+  const idx = TRACKS.findIndex(t => t.n === currentN);
+  if (repeatMode === 0 && idx === TRACKS.length - 1 && !shuffleOn) return;
+  const nextTrack = TRACKS[nextIndexFrom(idx)].n;
+  goToTrack(nextTrack);
+}
+
+const backgroundMonitor = setInterval(() => {
+  if (!currentN) return;
+  const el = deckEls[activeDeck];
+  if (!el) return;
+
+  if (document.hidden && !el.paused) {
+    safePlay(el);
+  }
+
+  maybeAdvanceTrack(false);
+}, 800);
+
+function handleVisibilityResume(){
+  const el = deckEls[activeDeck];
+  if (!currentN || !el) return;
+  if (document.visibilityState === 'visible') {
+    if (el.paused && !isTransitioning) {
+      safePlay(el);
+    }
+    maybeAdvanceTrack(true);
+  }
+}
+
+document.addEventListener('visibilitychange', handleVisibilityResume);
+window.addEventListener('pageshow', handleVisibilityResume);
+window.addEventListener('focus', handleVisibilityResume);
+
+repeatBtn.addEventListener('click', () => {
+  repeatMode = (repeatMode + 1) % 3;
+  repeatBtn.classList.toggle('active', repeatMode !== 0);
+  const copy = UI_TEXT[currentLang];
+  repeatBtn.title = repeatMode === 0 ? copy.repeatTitleOff : repeatMode === 1 ? copy.repeatTitleAll : copy.repeatTitleOne;
+  updatePlaybackStateInfo();
+});
+
+xfadePill.addEventListener('click', () => {
+  const copy = UI_TEXT[currentLang];
+  xfadeIdx = (xfadeIdx + 1) % crossfadeDurations.length;
+  crossfadeDuration = crossfadeDurations[xfadeIdx];
+  xfadePill.classList.toggle('on', crossfadeDuration > 0);
+  xfadePill.title = copy.xfadeTitle;
+  xfadeLabel.textContent = crossfadeDuration === 0 ? copy.xfadeOff : `${copy.xfadeOn} ${crossfadeDuration}s`;
+});
+
+// ---- deck event wiring ----
+deckEls.forEach((el, i) => {
+  el.addEventListener('play', () => {
+    if (i !== activeDeck) return;
+    setPlayIconState(true);
+    npLabel.classList.add('playing');
+    const copy = UI_TEXT[currentLang];
+    npLabelText.textContent = currentN ? `${copy.nowPlayingState} · ${copy.trackPrefix} ${String(currentN).padStart(2,'0')}` : copy.nowPlayingState;
+  });
+  el.addEventListener('pause', () => {
+    if (i !== activeDeck) return;
+    setPlayIconState(false);
+    npLabel.classList.remove('playing');
+    if (currentN) {
+      const copy = UI_TEXT[currentLang];
+      npLabelText.textContent = `${copy.pausedState} · ${copy.trackPrefix} ${String(currentN).padStart(2,'0')}`;
+    }
+  });
+  el.addEventListener('timeupdate', () => {
+    if (i !== activeDeck) return;
+    if (!el.duration) return;
+    const pct = (el.currentTime / el.duration) * 100;
+    scrubFill.style.width = pct + '%';
+    scrubKnob.style.left = pct + '%';
+    curTimeEl.textContent = fmt(el.currentTime);
+
+    if (crossfadeDuration > 0){
+      const zonePct = Math.min(100, (crossfadeDuration / el.duration) * 100);
+      xfadeZone.style.width = zonePct + '%';
+    } else {
+      xfadeZone.style.width = '0%';
+    }
+
+    if (crossfadeDuration > 0 && !isTransitioning &&
+        (el.duration - el.currentTime) <= crossfadeDuration) {
+      const idx = TRACKS.findIndex(t => t.n === currentN);
+      const isLast = idx === TRACKS.length - 1 && !shuffleOn;
+      if (repeatMode === 2) { goToTrack(currentN); return; }
+      if (repeatMode === 0 && isLast) return;
+      goToTrack(TRACKS[nextIndexFrom(idx)].n);
+    }
+  });
+  el.addEventListener('loadedmetadata', () => {
+    if (i === activeDeck){
+      durTimeEl.textContent = fmt(el.duration);
+    }
+    const n = Number(el.dataset.track);
+    if (n){
+      const r = document.querySelector(`.track-row[data-n="${n}"] .t-dur`);
+      if (r) r.textContent = fmt(el.duration);
+    }
+    statusStrip.style.display = 'none';
+  });
+  el.addEventListener('ended', () => {
+    if (i !== activeDeck || isTransitioning) return;
+    if (repeatMode === 2) { goToTrack(currentN); return; }
+    const idx = TRACKS.findIndex(t => t.n === currentN);
+    if (repeatMode === 0 && idx === TRACKS.length - 1 && !shuffleOn) return;
+    goToTrack(TRACKS[nextIndexFrom(idx)].n);
+  });
+  el.addEventListener('error', () => {
+    if (i === activeDeck && currentN) {
+      if (el._audioRetrying) return;
+      statusStrip.textContent = describeAudioError(el);
+      statusStrip.style.display = 'block';
+    }
+  });
+});
+
+function setScrubKnobToPointer(e){
+  const rect = scrubTrack.getBoundingClientRect();
+  const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+  scrubKnob.style.left = (pct * 100) + '%';
+}
+
+scrubTrack.addEventListener('mousemove', (e) => {
+  scrubHovering = true;
+  setScrubKnobToPointer(e);
+});
+
+scrubTrack.addEventListener('mouseleave', () => {
+  scrubHovering = false;
+  const el = deckEls[activeDeck];
+  if (el.duration) {
+    const pct = (el.currentTime / el.duration) * 100;
+    scrubKnob.style.left = pct + '%';
+  }
+});
+
+scrubTrack.addEventListener('click', (e) => {
+  const el = deckEls[activeDeck];
+  if (!el.duration) return;
+  const rect = scrubTrack.getBoundingClientRect();
+  const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+  el.currentTime = pct * el.duration;
+  scrubKnob.style.left = (pct * 100) + '%';
+});
+
+volFill.style.width = (masterVolume * 100) + '%';
+volTrack.addEventListener('click', (e) => {
+  const rect = volTrack.getBoundingClientRect();
+  const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+  masterVolume = pct;
+  volFill.style.width = (pct*100) + '%';
+  if (!isTransitioning){
+    deckEls[activeDeck].volume = pct;
+  }
+});
+
+window.addEventListener('load', () => {
+  deckEls[activeDeck].volume = masterVolume;
+  updatePlaybackStateInfo();
+  preloadAssets(1);
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+});
+
+// ---- filters ----
+function applyFilter(term){
+  term = term.toLowerCase().trim();
+  document.querySelectorAll('.track-row').forEach(r => {
+    r.style.display = r.dataset.search.includes(term) ? '' : 'none';
+  });
+  document.querySelectorAll('.side-track').forEach(r => {
+    r.style.display = r.dataset.search.includes(term) ? '' : 'none';
+  });
+}
+document.getElementById('mainFilter').addEventListener('input', (e) => applyFilter(e.target.value));
+document.getElementById('sideSearch').addEventListener('input', (e) => applyFilter(e.target.value));
+
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && e.target.tagName !== 'INPUT') {
+    e.preventDefault();
+    playBtn.click();
+  }
+});
+</script>
+
+</body>
+</html>
